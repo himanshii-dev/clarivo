@@ -1,0 +1,191 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   THEME 1: CLARIVO CARBON TEAL DARK (Default)
+   ============================================================ */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --c-canvas: 22 23 25;
+  --c-ink: 239 242 246;
+  --c-muted: 154 162 173;
+  --c-accent: 56 189 248;
+  --c-accent-soft: 125 211 252;
+  --c-primary: 56 189 248;
+  --c-primary-deep: 16 42 64;
+  --c-obsidian: 14 15 17;
+  --c-hairline: 54 58 66;
+  --c-surface: 34 36 40;
+  --c-surface-muted: 48 51 58;
+  --c-surface-elevated: 40 43 48;
+  --bg-mesh: none;
+  --glass-bg: #222428;
+  --glass-border: #363A42;
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  --shadow-editorial: 0 1px 2px rgba(0, 0, 0, 0.45);
+  --shadow-lift: 0 8px 24px -10px rgba(0, 0, 0, 0.65);
+  --shadow-glow: 0 0 0 1px rgba(56, 189, 248, 0.35);
+  --prose-body: #DCE1E8;
+  --prose-heading: #FFFFFF;
+  --prose-code-bg: #2E3239;
+  --prose-code-fg: #7DD3FC;
+  --prose-pre-bg: #121316;
+  --scrollbar-thumb: #454952;
+  --grid-line: rgba(255, 255, 255, 0.025);
+}
+
+/* ============================================================
+   THEME 2: CRISP LIGHT BLUE
+   ============================================================ */
+[data-theme="light"] {
+  color-scheme: light;
+  --c-canvas: 237 245 253;
+  --c-ink: 15 31 51;
+  --c-muted: 78 104 134;
+  --c-accent: 14 165 233;
+  --c-accent-soft: 56 189 248;
+  --c-primary: 2 132 199;
+  --c-primary-deep: 224 242 254;
+  --c-obsidian: 15 37 64;
+  --c-hairline: 196 218 240;
+  --c-surface: 255 255 255;
+  --c-surface-muted: 224 238 252;
+  --c-surface-elevated: 245 250 255;
+  --bg-mesh:
+    radial-gradient(ellipse 80% 55% at 10% -10%, rgba(56, 189, 248, 0.28), transparent 55%),
+    radial-gradient(ellipse 70% 50% at 92% 5%, rgba(96, 165, 250, 0.22), transparent 55%),
+    radial-gradient(ellipse 65% 45% at 50% 100%, rgba(186, 230, 253, 0.45), transparent 60%);
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-border: rgba(148, 193, 235, 0.55);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --shadow-editorial: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 10px 28px -16px rgba(15, 60, 120, 0.16);
+  --shadow-lift: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 0 0 1px rgba(14, 165, 233, 0.18), 0 22px 54px -22px rgba(2, 132, 199, 0.2);
+  --shadow-glow: 0 0 24px -6px rgba(14, 165, 233, 0.38);
+  --prose-body: #1E334D;
+  --prose-heading: #0A1D33;
+  --prose-code-bg: #E0F0FE;
+  --prose-code-fg: #0369A1;
+  --prose-pre-bg: #0F2540;
+  --scrollbar-thumb: #AFC9E6;
+  --grid-line: rgba(14, 116, 190, 0.055);
+}
+
+@layer base {
+  html {
+    background-color: rgb(var(--c-canvas));
+    color: rgb(var(--c-ink));
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: rgb(var(--c-canvas));
+    background-image: var(--bg-mesh);
+    background-attachment: fixed;
+    color: rgb(var(--c-ink));
+    overflow-x: hidden;
+    transition: background-color 0.25s ease, color 0.2s ease;
+  }
+
+  ::selection {
+    background-color: rgb(var(--c-accent) / 0.3);
+    color: rgb(var(--c-ink));
+  }
+
+  input, textarea, select {
+    color: rgb(var(--c-ink));
+  }
+}
+
+/* Reusable Surface (Crisp solid in LeetCode Dark, Frosted glass in Light Blue) */
+.bg-surface {
+  background-color: var(--glass-bg) !important;
+  border-color: var(--glass-border);
+  box-shadow: var(--glass-highlight);
+}
+
+[data-theme="light"] .bg-surface {
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+}
+
+[data-theme="light"] .bg-surface-elevated {
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+}
+
+.editorial-grid-bg {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Markdown prose adapted to both Dark Glass & Light Blue */
+.prose-clarivo h1,
+.prose-clarivo h2,
+.prose-clarivo h3 {
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  color: var(--prose-heading);
+  margin-top: 1.05em;
+  margin-bottom: 0.4em;
+  letter-spacing: -0.01em;
+}
+.prose-clarivo h2 { font-size: 1.4rem; }
+.prose-clarivo h3 { font-size: 1.15rem; }
+.prose-clarivo p { margin-bottom: 0.7em; line-height: 1.72; color: var(--prose-body); }
+.prose-clarivo ul, .prose-clarivo ol { padding-left: 1.35rem; margin-bottom: 0.75em; list-style: disc; color: var(--prose-body); }
+.prose-clarivo ol { list-style: decimal; }
+.prose-clarivo li { margin-bottom: 0.35em; }
+.prose-clarivo code {
+  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+  background: var(--prose-code-bg);
+  color: var(--prose-code-fg);
+  padding: 0.12rem 0.4rem;
+  border-radius: 5px;
+  font-size: 0.85em;
+}
+.prose-clarivo pre {
+  background: var(--prose-pre-bg);
+  border: 1px solid rgb(var(--c-hairline));
+  color: #E2E8F0;
+  padding: 0.95rem;
+  border-radius: 10px;
+  overflow-x: auto;
+  margin: 0.85rem 0;
+}
+.prose-clarivo pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+}
+.prose-clarivo strong { font-weight: 600; color: var(--prose-heading); }
+.prose-clarivo a { color: rgb(var(--c-primary)); text-decoration: underline; }
+.prose-clarivo blockquote {
+  border-left: 2px solid rgb(var(--c-primary));
+  padding-left: 0.9rem;
+  color: rgb(var(--c-muted));
+  margin: 0.75rem 0;
+}
+
+/* React Flow chrome synced to active theme */
+.react-flow__controls button {
+  background: var(--glass-bg) !important;
+  backdrop-filter: blur(12px);
+  border-color: var(--glass-border) !important;
+  color: rgb(var(--c-ink)) !important;
+}
+.react-flow__minimap {
+  background: var(--glass-bg) !important;
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border) !important;
+  border-radius: 10px !important;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 999px; }
